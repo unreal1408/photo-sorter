@@ -1,0 +1,21 @@
+# Runtime data
+data/
+logs/
+cache/
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local environment
+.env
+.venv/
+venv/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,27 @@
+services:
+  photo-sorter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: photo-sorter
+    restart: "no"
+    user: "1001:1001"
+
+    volumes:
+      - /opt/photo-sorter/app:/app:ro
+      - /opt/photo-sorter/data:/data
+      - /opt/photo-sorter/models:/models
+      - /opt/photo-sorter/logs:/logs
+      - /opt/photo-sorter/cache:/cache
+      - /mnt/usb/Photos:/photos
+
+    working_dir: /app
+
+    command:
+      - python
+      - main.py
+
+    environment:
+      TRANSFORMERS_HOME: /cache/huggingface
+      HF_HOME: /cache/huggingface
